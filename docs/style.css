@@ -25,3 +25,4 @@ footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--line); co
 .shots img { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); }
 .shots figcaption { color:var(--muted); font-size:13px; margin-top:6px; }
 @media (max-width:600px) { .shots { grid-template-columns:repeat(2, 1fr); } }
+nav .lang { margin-left:14px; vertical-align:middle; }
