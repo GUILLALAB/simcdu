@@ -7,9 +7,9 @@ Android phone  ⇄  Wi-Fi  ⇄  SimCDU Bridge on your PC  ⇄  Microsoft Flight 
 - **Android app**: [Google Play](https://play.google.com/store/apps/details?id=com.lab.simcdu)
 - **PC companion (SimCDU Bridge)**: [latest release](https://github.com/GUILLALAB/simcdu/releases/latest)
 
-| Live FMC screen | Autopilot (MCP) | Connect with one scan |
-| :---: | :---: | :---: |
-| ![Live FMC screen](docs/images/fmc.png) | ![Autopilot (MCP) panel](docs/images/autopilot.png) | !OverHead Panel ](docs/images/overhead.png) | !Live Map ](docs/images/map.png)  | !Live Map ](docs/images/hand_en.png) |
+| Live FMC screen | Autopilot (MCP) | Overhead panel | Live map | In your hand |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Live FMC screen](docs/images/fmc.png) | ![Autopilot (MCP) panel](docs/images/autopilot.png) | ![Overhead panel](docs/images/overhead.png) | ![Live map](docs/images/map.png) | ![Sim Controller in your hand](docs/images/hand_en.png) |
 
 ## For users: install the PC companion
 
