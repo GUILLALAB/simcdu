@@ -3,59 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SimCDU – Privacy Policy</title>
+<title>Sim Controller – Privacy Policy</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <header>
-    <a class="brand" href="index.html">Sim<span>CDU</span></a>
+    <a class="brand" href="index.html">Sim<span>Controller</span></a>
     <div class="lang"><a href="privacy.html">FR</a><a class="active" href="privacy-en.html">EN</a></div>
   </header>
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: November 26, 2026</p>
+  <p class="updated">Last updated: November 30, 2026</p>
 
   <div class="card">
-    <strong>In short:</strong> SimCDU does not collect, store on any server, or share any personal data.
-    The app only communicates with your own PC, on your local network.
+    <strong>In short:</strong> Sim Controller does not collect personal data and has no server of its own. The app
+    talks to your own PC on your local network. Only the map and the optional SimBrief feature use the Internet,
+    as described below.
   </div>
 
   <h2>About the app</h2>
-  <p>SimCDU is a mobile app that displays the FMC (CDU) screen and the autopilot (MCP) controls of your flight
-  simulator. It works with the free SimCDU Bridge program installed on your Windows PC.</p>
+  <p>Sim Controller (formerly SimCDU) is a mobile app that displays the FMC (CDU) screen, the autopilot (MCP), the
+  overhead panel, the pedestal and a map of your flight simulator. It works with the free Sim Controller Bridge
+  program installed on your Windows PC.</p>
 
   <h2>Data collected</h2>
-  <p>None. SimCDU requires no account, contains no ads, analytics or tracking tools, and sends no data to the
-  developer or to any third party.</p>
+  <p>None by the developer. Sim Controller requires no account, contains no ads, analytics or tracking tools, and
+  sends no data to the developer.</p>
 
   <h2>Camera</h2>
-  <p>The camera is only used to scan the QR code shown by SimCDU Bridge on your PC. The image is processed on your
-  phone. It is neither saved nor sent anywhere. You can deny camera access and type the PC address manually.</p>
+  <p>The camera is only used to scan the QR code shown by Sim Controller Bridge on your PC. The image is processed on
+  your phone. It is neither saved nor sent anywhere. You can deny camera access and type the PC address manually.</p>
 
-  <h2>Network</h2>
-  <p>The app only exchanges data with SimCDU Bridge, on your local (Wi-Fi) network:</p>
+  <h2>Local network</h2>
+  <p>The app exchanges data with Sim Controller Bridge, on your local (Wi-Fi) network only:</p>
   <ul>
-    <li>phone to PC: the FMC keys and autopilot commands you use;</li>
-    <li>PC to phone: the FMC screen image and a few flight values (altitude, speed, heading).</li>
+    <li>phone to PC: the keys, buttons and switches you use;</li>
+    <li>PC to phone: the FMC screen image, flight values (altitude, speed, heading, simulated aircraft position) and
+      the position of cockpit switches.</li>
   </ul>
-  <p>These exchanges stay between your phone and your PC. Nothing is sent over the Internet.</p>
+  <p>These exchanges stay between your phone and your PC.</p>
+
+  <h2>Internet: the map</h2>
+  <p>The map tab downloads the map background from <a href="https://www.openstreetmap.org">OpenStreetMap</a> tile
+  servers and the map display library (Leaflet) from unpkg.com. As with any web page, these servers receive your
+  phone's IP address and the map area requested (around the simulated aircraft). The app sends them nothing else.
+  If you do not open the map tab, nothing is downloaded.</p>
+
+  <h2>Internet: SimBrief (optional, Pro version)</h2>
+  <p>If you enter your SimBrief username or Pilot ID and load a flight plan, the app sends that username to
+  simbrief.com (Navigraph) to download your latest flight plan. This only happens when you press "Load latest OFP".
+  See the SimBrief / Navigraph privacy policy for how they handle requests.</p>
 
   <h2>Data stored on the phone</h2>
-  <p>Only the local address of your PC (for example <code>ws://192.168.1.23:8765</code>) is saved on your phone, for
-  automatic reconnection. It is deleted when you uninstall the app.</p>
+  <ul>
+    <li>the local address of your PC (for example <code>ws://192.168.1.23:8765</code>), for automatic reconnection;</li>
+    <li>if you use SimBrief: your SimBrief username and the last flight plan downloaded.</li>
+  </ul>
+  <p>This data stays on your phone and is deleted when you uninstall the app.</p>
 
   <h2>Children</h2>
-  <p>SimCDU is not specifically directed at children and does not collect any data, including from minors.</p>
+  <p>Sim Controller is not specifically directed at children and does not collect any data, including from minors.</p>
 
   <h2>Changes</h2>
   <p>If this policy changes, the new version will be published on this page with its update date.</p>
 
   <h2>Contact</h2>
-  <p>For any question: <a href="mailto:YOUR-EMAIL@example.com">YOUR-EMAIL@example.com</a></p>
+  <p>For any question: <a href="mailto:dev.gfe@gmail.com">dev.gfe@gmail.com</a></p>
 
   <footer>
-    SimCDU is an independent app, not affiliated with Microsoft, Asobo Studio or Boeing.
+    Sim Controller is an independent app, not affiliated with Microsoft, Asobo Studio, Working Title, Boeing or Navigraph.
     Names are trademarks of their respective owners.
   </footer>
 </main>
