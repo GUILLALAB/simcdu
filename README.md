@@ -9,7 +9,7 @@ Android phone  ⇄  Wi-Fi  ⇄  SimCDU Bridge on your PC  ⇄  Microsoft Flight 
 
 | Live FMC screen | Autopilot (MCP) | Connect with one scan |
 | :---: | :---: | :---: |
-| ![Live FMC screen](docs/images/screen-fmc.png) | ![Autopilot (MCP) panel](docs/images/screen-mcp.png) | ![Connect by scanning a QR code](docs/images/screen-connect.png) |
+| ![Live FMC screen](docs/images/fmc.png) | ![Autopilot (MCP) panel](docs/images/autopilot.png) | !OverHead Panel ](docs/images/overhead.png) | !Live Map ](docs/images/map.png)  | !Live Map ](docs/images/hand_en.png) |
 
 ## For users: install the PC companion
 
