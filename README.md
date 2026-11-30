@@ -1,63 +1,112 @@
-# Sim Controller for MSFS – 737 MAX and 747-8 cockpit on your phone (MSFS 2024)
- 
-![Sim Controller: your flight sim's FMC screen and autopilot panel, right on your phone](docs/images/banner.png)
- 
+# SimCDU – 737 MAX FMC (CDU) and MCP on your phone (MSFS 2024)
+
+![SimCDU: your flight sim's FMC screen and autopilot panel, right on your phone](docs/images/banner.png)
+
+Android phone  ⇄  Wi-Fi  ⇄  SimCDU Bridge on your PC  ⇄  Microsoft Flight Simulator 2024
+
+- **Android app**: [Google Play](https://play.google.com/store/apps/details?id=com.lab.simcdu)
+- **PC companion (SimCDU Bridge)**: [latest release](https://github.com/GUILLALAB/simcdu/releases/latest)
+
 | Live FMC screen | Autopilot (MCP) | Connect with one scan |
 | :---: | :---: | :---: |
 | ![Live FMC screen](docs/images/screen-fmc.png) | ![Autopilot (MCP) panel](docs/images/screen-mcp.png) | ![Connect by scanning a QR code](docs/images/screen-connect.png) |
- 
-## Supported aircraft
- 
-The default MSFS 2024 airliners, detected automatically:
- 
-- **Boeing 737 MAX 8**
-- **Boeing 747-8** (new in 1.5.0)
-## Features
- 
-- **FMC**: the live FMC screen with the full keypad
-- **MCP**: autopilot buttons with their lights, speed / heading / altitude / vertical speed windows, flight directors, autothrottle, and the FMA
-- **Overhead**: electrical, APU, hydraulics, fuel, air conditioning and bleed, anti-ice, IRS, cabin signs, lights
-- **Pedestal**: COM radio, transponder, flaps, gear, parking brake, speedbrake, autobrake, EFIS (minimums, baro, ND mode and range)
-- **Map**: your aircraft's live position and track
-Pro version (separate app, coming soon): FMC check (reads your FMC setup and tells you what is missing or wrong), FMC route on the map, SimBrief flight plan.
- 
-## Download
- 
-- **Android app**: [Google Play](https://play.google.com/store/apps/details?id=com.lab.simcdu)
-- **PC companion (Sim Controller Bridge)**: [download the latest installer](https://github.com/GUILLALAB/simcdu/releases/latest)
-  (file `SimController-Bridge-Setup.exe`)
-## Installation
- 
-1. Run **SimController-Bridge-Setup.exe** and follow the wizard. The Windows firewall is configured automatically.
-   If you had installed SimCDU Bridge before, it is updated in place: your settings are kept.
-2. Install the free **MSFS 2024 SDK**, required for the FMC, MCP, pedestal and overhead panel:
-   in MSFS, Options > General > Developers > Developer Mode, then in the top bar **Help > SDK Installer**.
-   Sim Controller Bridge finds the SDK wherever it is installed (or asks you once where it is).
+
+## For users: install the PC companion
+
+1. Download and run **SimCDU-Bridge-Setup.exe**, then follow the wizard.
+   No Python or terminal needed; the Windows firewall is configured automatically.
+2. Install the **MSFS 2024 SDK** (free), required for the FMC and MCP: in MSFS, Options > General >
+   Developers > Developer Mode, then in the top bar **Help > SDK Installer**.
+   SimCDU Bridge finds the SDK wherever it is installed (or asks you once where it is).
+3. To launch it, open the **Windows Start menu** (press the **Windows key**, or click the Windows logo
+   in the taskbar), type **SimCDU**, and choose:
+   - **SimCDU Bridge**: the PC companion (you can also tick the desktop shortcut option during installation);
+   - **Set FMC screen area**: manual FMC screen area (rarely needed, see below).
+
 ## Usage
- 
-1. Start MSFS and load a flight in the default Boeing 737 MAX 8 or 747-8 cockpit.
-2. Open the **Windows Start menu** (Windows key), type **Sim Controller**, and launch **Sim Controller Bridge**. A QR code is displayed.
-3. In the app: **Connection > Scan the QR code**. The app remembers the address and reconnects automatically.
-4. For the live FMC screen, pop out the CDU in MSFS: **Right Alt + click** on the CDU screen.
+
+1. Start MSFS and load a flight in the 737 MAX cockpit.
+2. Launch **SimCDU Bridge** from the Windows Start menu (Windows key, type **SimCDU**) or the desktop shortcut.
+   A **QR code** is displayed.
+3. In the app: **Connection > Scan the QR code**.
+   The app remembers the address and reconnects automatically next time.
+
+### FMC screen on the phone
+
+In MSFS, pop out the FMC screen: **Right Alt + click** on the CDU screen (window "…CDU_1",
+or "…CDU_2" for the right FMC). SimCDU Bridge finds the window and follows it automatically, even if
+you move or resize it, and even if another window covers it or it is on another monitor
+(OBS-style window capture, Windows 10 version 1903 or later).
+
+Fallback (other aircraft, different window name): **Set FMC screen area** (Start menu) lets you pick a fixed screen area.
+
+## For developers: build the installer
+
+- On Windows: double-click `bridge\build.bat` (installs PyInstaller, builds the executable,
+  then the installer if Inno Setup 6 is installed: `winget install JRSoftware.InnoSetup`).
+  Output: `bridge\installer\Output\SimCDU-Bridge-Setup.exe`.
+- Or on GitHub: **Actions > Build SimCDU Bridge installer > Run workflow**
+  (or push a `v1.0.0` tag); the installer is in the build artifacts.
+
+## Run from source (development)
+
+1. **Python 3.10+**: `winget install Python.Python.3.12` (or python.org, tick "Add to PATH").
+2. **MSFS 2024 SDK** (see above). Without the SDK, only the heading and flight data work.
+3. Double-click **`bridge\start.bat`**: it creates a Python environment, installs the modules
+   (including SimConnect) and starts the companion. The first run takes about a minute.
+   If Windows asks for network access for Python: tick **Private networks**, then Allow.
+
+## The app (Expo / React Native)
+
+The Expo project is at the root of this repository (`App.tsx`, `app.json`, `eas.json`).
+
+```
+npm install
+npx expo install expo-localization
+npx expo start
+```
+
+The app is in English, or in French when the phone language is French.
+
+Open it with Expo Go (same Wi-Fi as the PC).
+
+Builds with EAS:
+- Installable APK for testers: `npx eas build -p android --profile preview`
+- Google Play bundle (AAB): `npx eas build -p android --profile production`
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `App.tsx` | The React Native app (FMC, MCP, QR code connection) |
+| `i18n.ts` | App texts: English, or French if the phone is in French |
+| `app.json`, `eas.json` | Expo and EAS build configuration |
+| `bridge/main.py` | Entry point of SimCDU Bridge (`--set-screen` for the manual screen area) |
+| `bridge/bridge.py` | The companion (SimConnect, FMC/MCP keys, FMC screen capture) |
+| `bridge/simconnect_ie.py` | Aircraft-specific commands (Input Events) via the SDK DLL |
+| `bridge/wgc_capture.py` | OBS-style capture of the FMC window |
+| `bridge/sdk_locator.py` | Finds the MSFS 2024 SDK wherever it is installed |
+| `bridge/pick_region.py` | Manual FMC screen area (fallback) |
+| `bridge/paths.py` | Settings folder (`%APPDATA%\SimCDU`) |
+| `bridge/requirements.txt` | Python modules |
+| `bridge/start.bat` | Runs the companion from source |
+| `bridge/set_fmc_screen.bat` | Manual FMC screen area, from source |
+| `bridge/build.bat` | Builds the executable and the installer |
+| `bridge/installer/SimCDU-Bridge.iss` | Installer script (Inno Setup) |
+| `bridge/tools/discover.py` | (dev) lists an aircraft's Input Events |
+| `bridge/tools/test_alt.py` | (dev) ALTITUDE window test |
+| `docs/` | Website and privacy policy (GitHub Pages) |
+
 ## Troubleshooting
- 
-- **"MSFS not found"**: normal until a flight is loaded in the cockpit; Sim Controller Bridge retries automatically.
-- **"MSFS 2024 SDK not found"**: install the SDK (see above).
-- **"Port 8765 is already in use"**: Sim Controller Bridge is already running; close the other window.
-- **The app does not connect**: phone and PC must be on the same Wi-Fi network.
-- **No aircraft on the map**: update Sim Controller Bridge to 1.4.0 or later.
-- **Windows SmartScreen warning**: click "More info", then "Run anyway" (the installer is not code-signed).
-### 747-8 limitations
- 
-- The CLR key of the 747 FMC does not respond to external commands (aircraft issue): clear the scratchpad with the mouse.
-- Some overhead push buttons (packs, isolation valves, window heat…) work, but their on/off state cannot be read: the app shows "?".
-- NAV radios are tuned in the FMC (NAV RAD page), as on the real aircraft.
-## Privacy
- 
-Sim Controller collects no personal data. See the [privacy policy](https://guillalab.github.io/simcdu/privacy-en.html).
- 
+
+- **"MSFS not found"**: normal until a flight is loaded in the cockpit; the companion retries automatically.
+- **"MSFS 2024 SDK not found"**: install the SDK (see above). If it is installed in an unusual place,
+  SimCDU Bridge asks you once to select `SimConnect.dll` (in `SimConnect SDK\lib`).
+- **"Port 8765 is already in use"**: SimCDU Bridge is already running; close the other window.
+- **The app does not connect**: same Wi-Fi network? Firewall: allow SimCDU Bridge on private networks (port 8765).
+- **Engines do not start below ~6 °C**: known issue with the default 737 MAX; use warmer weather.
+
 ## Disclaimer
- 
-Sim Controller is an independent project, not affiliated with Microsoft, Asobo Studio, Working Title or Boeing.
+
+SimCDU is an independent project, not affiliated with Microsoft, Asobo Studio or Boeing.
 Names are trademarks of their respective owners and are used only to indicate compatibility.
- 
