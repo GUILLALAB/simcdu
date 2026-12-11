@@ -30,6 +30,7 @@ Pro version (separate app, coming soon): FMC check (reads your FMC setup and tel
 ## Download
 
 - **Android app**: [Google Play](https://play.google.com/store/apps/details?id=com.lab.simcdu)
+- **IOS app**: [Apple Store](https://apps.apple.com/be/app/sim-controller-for-msfs-demo/id6841053475?l=fr-FR&platform=vision#information)
 - **PC companion (Sim Controller Bridge)**: [download the latest installer](https://github.com/GUILLALAB/simcdu/releases/latest)
   (file `SimController-Bridge-Setup.exe`)
 
